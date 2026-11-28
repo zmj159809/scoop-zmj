@@ -935,7 +935,7 @@ try {
     Write-Host ("  scoop update；然后 scoop install {0}" -f $Name)
     Write-Host '本机已订阅这个 bucket 时直接装即可；否则先 scoop bucket add <名字> <仓库地址>。'
     Write-Host ''
-    Write-Host ("按 AGENTS.md 约定，提交前请核查 {0} 的 C 盘与注册表残留，补齐 notes / post_uninstall，并同步更新 README.md 的「已收录软件」汇总表与软件小节。" -f $Name) -ForegroundColor DarkGray
+    Write-Host ("按 AGENTS.md 约定，提交前请核查 {0} 的 C 盘与注册表残留，补齐 notes / post_uninstall，新增 docs/{0}.md，并同步更新 README.md 的顶部索引与「已收录软件」汇总表。" -f $Name) -ForegroundColor DarkGray
 }
 finally {
     if ($tempDir -and (Test-Path -LiteralPath $tempDir -PathType Container)) {
