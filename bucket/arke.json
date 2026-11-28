@@ -1,0 +1,48 @@
+{
+    "version": "0.10.2",
+    "description": "Fast, local-first Windows file explorer built with Rust and GPUI",
+    "homepage": "https://github.com/Koimsurai/Arke",
+    "license": "AGPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.10.2/arke-0.10.2.exe#/arke.exe",
+            "hash": "c68c6f340f1ed95015909adfe5e8e56b6ba36afd39e9d17e67b78b8cc5ac1906"
+        },
+        "arm64": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.10.2/arke-0.10.2-arm64.exe#/arke.exe",
+            "hash": "4b49f0570270a2ae256fcaeb62e3111a9904f5b339bd1fa7070b51800cec5f6d"
+        }
+    },
+    "bin": "arke.exe",
+    "shortcuts": [
+        [
+            "arke.exe",
+            "Arke"
+        ]
+    ],
+    "notes": [
+        "当前清单使用上游便携单文件（支持 Windows 10 / 11 x64 与 ARM64），不运行安装器。",
+        "上游构建尚未代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。",
+        "建议关闭应用内更新，统一通过 scoop update arke 升级，以保持文件版本和 scoop list 一致。",
+        "若在设置中启用了后台索引服务（需管理员权限）或「Open folders in Arke」默认文件夹接管，卸载前请先在设置中关闭或运行 arke --restore-explorer 还原。"
+    ],
+    "post_uninstall": [
+        "if (-not ((Get-PSCallStack).ScriptName -match '[\\\\/]scoop-uninstall\\.ps1$')) { return }",
+        "Write-Warning 'Arke 的配置、索引、日志及已启用的系统集成不会随 Scoop 常规卸载自动清除。确认不再需要后，请先备份再手动清理或还原。'",
+        "Write-Host '  检查 %APPDATA%\\Arke（设置与 folder-handler-backup.json）和 %LOCALAPPDATA%\\Arke（搜索索引、arke.log 与更新缓存）'",
+        "Write-Host '  如曾启用系统集成，检查 HKCU\\Software\\Classes 下的 Folder 接管项（可运行 arke --restore-explorer 还原）、HKLM\\SYSTEM\\CurrentControlSet\\Services\\ArkeIndex 服务、开始菜单/开机启动快捷方式及 Windows 凭据管理器中的 SFTP/WebDAV 凭据。'"
+    ],
+    "checkver": {
+        "github": "https://github.com/Koimsurai/Arke"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"
+            }
+        }
+    }
+}

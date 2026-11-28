@@ -1,0 +1,92 @@
+{
+    "version": "0.1.18",
+    "description": "Seven offline-first desktop apps for documents, slides, sheets, PDF, mail, git and notes",
+    "homepage": "https://office.elygpui.com",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.18/ElyOffice-0.1.18-windows-x86_64-setup.exe#/dl.7z",
+            "hash": "ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967"
+        }
+    },
+    "post_install": [
+        "$root = [IO.Path]::GetFullPath($dir)",
+        "$expected = [IO.Path]::GetFullPath((versiondir 'elyoffice' $Manifest.version $global))",
+        "if ($root -eq $expected -and $root -ne [IO.Path]::GetPathRoot($root)) {",
+        "    $plugins = Join-Path $root '$PLUGINSDIR'",
+        "    if (Test-Path -LiteralPath $plugins -PathType Container) {",
+        "        $item = Get-Item -LiteralPath $plugins -Force",
+        "        if (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {",
+        "            Remove-Item -LiteralPath $plugins -Recurse -Force",
+        "        }",
+        "    }",
+        "    foreach ($sub in @(Get-ChildItem -LiteralPath $root -Directory -Force | Where-Object { $_.Name -match '^\\$_\\d+_$' -and -not ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) })) {",
+        "        $children = @(Get-ChildItem -LiteralPath $sub.FullName -Force)",
+        "        if ($children.Count -eq 1 -and -not $children[0].PSIsContainer -and $children[0].Name -eq 'uninstall.exe') {",
+        "            Remove-Item -LiteralPath $children[0].FullName -Force",
+        "            Remove-Item -LiteralPath $sub.FullName -Force",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "bin": [
+        "ely-doc.exe",
+        "ely-table.exe",
+        "ely-show.exe",
+        "ely-pdf.exe",
+        "ely-mail.exe",
+        "ely-tree.exe",
+        "ely-mark.exe"
+    ],
+    "shortcuts": [
+        [
+            "ely-doc.exe",
+            "ElyDoc"
+        ],
+        [
+            "ely-table.exe",
+            "ElyTable"
+        ],
+        [
+            "ely-show.exe",
+            "ElyShow"
+        ],
+        [
+            "ely-pdf.exe",
+            "ElyPDF"
+        ],
+        [
+            "ely-mail.exe",
+            "ElyMail"
+        ],
+        [
+            "ely-tree.exe",
+            "ElyTree"
+        ],
+        [
+            "ely-mark.exe",
+            "ElyMark"
+        ]
+    ],
+    "notes": [
+        "当前清单使用上游 x64 安装包解包运行，上游未提供 Windows 原生 ARM64 构建（ARM64 设备依赖系统模拟支持）。",
+        "上游安装包未作代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。",
+        "建议关闭应用内自动更新（如有），统一通过 scoop update elyoffice 升级，避免覆盖 Scoop 版本目录中的文件。"
+    ],
+    "post_uninstall": [
+        "if (-not ((Get-PSCallStack).ScriptName -match '[\\\\/]scoop-uninstall\\.ps1$')) { return }",
+        "Write-Warning 'ElyOffice 的应用配置、缓存或邮件等本地数据不会随 Scoop 卸载自动清除。确认无其他安装实例在用且不再需要后，请先备份再手动清理。'",
+        "Write-Host '  检查 %LOCALAPPDATA%\\ElyOffice 与 %APPDATA%\\ElyOffice（配置、缓存、邮件存储等数据）'",
+        "Write-Host '  如有自定义的文档或本地工作目录，也请一并确认后再处理。'"
+    ],
+    "checkver": {
+        "github": "https://github.com/ELY-Open-Source/ElyOffice"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}

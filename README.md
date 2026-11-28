@@ -105,8 +105,10 @@ scoop update niubash  # 更新已安装的 niubash
 | --- | --- | --- | --- |
 | [`argus`](#argus) | x64 | Windows 任务管理器，便携版 | [清单](bucket/argus.json) |
 | [`argus-setup`](#argus-setup) | x64 | Windows 任务管理器，官方全用户安装版 | [清单](bucket/argus-setup.json) |
+| [`arke`](#arke) | x64 / ARM64 | 基于 Rust 与 GPUI 的 Windows 本地高速文件管理器 | [清单](bucket/arke.json) |
 | [`cloudy`](#cloudy) | x64 / ARM64 | 第三方网易云音乐桌面客户端 | [清单](bucket/cloudy.json) |
 | [`codex-proxy-rs`](#codex-proxy-rs) | x64 / ARM64 | 面向 Codex 的自托管多账号 AI 透明代理网关 | [清单](bucket/codex-proxy-rs.json) |
+| [`elyoffice`](#elyoffice) | x64 | 离线优先的本地办公与效率套件（含文档、表格、演示、PDF、邮件、Git 与笔记） | [清单](bucket/elyoffice.json) |
 | [`elyterminal`](#elyterminal) | x64 / ARM64 | 基于 Rust、GPUI 与 Ely 组件的跨平台终端模拟器 | [清单](bucket/elyterminal.json) |
 | [`niubash`](#niubash) | x64 / ARM64 | Windows 原生 Bash 兼容 Shell | [清单](bucket/niubash.json) |
 | [`tools3000`](#tools3000) | x64 | 轻量原生 Windows 桌面效率工具集，便携版 | [清单](bucket/tools3000.json) |
@@ -167,6 +169,35 @@ scoop uninstall argus-setup
 - **注册表 · 已确认有残留（根据官方脚本）**。`HKLM\SOFTWARE\Argus contributors\Argus` 的默认值记录上次安装路径。Scoop 会检查官方卸载使用的 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Argus` 是否已移除。若启用过开机启动，`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 下的 `Argus` 值也会保留，可在应用设置中关闭。
 - 两个版本都不再使用且确认数据不再需要后，先备份再手动清理上述用户数据和上次安装路径。若卸载后还留有特权组件，优先通过 Argus 设置移除。卸载行为依据 [官方安装模板](https://github.com/Ray-lea/Argus/blob/v0.6.0/packaging/windows/installer-template.nsi) 和 [安装钩子](https://github.com/Ray-lea/Argus/blob/v0.6.0/packaging/windows/installer-hooks.nsh)。
 
+#### arke
+
+[Arke](https://github.com/Koimsurai/Arke) 是基于 Rust 与 GPUI 开发的 Windows 文件管理器，支持全盘即时索引搜索（可选 NTFS MFT / USN 日志后台服务）、大目录秒开、进程隔离的 Shell 扩展以及 SFTP / WebDAV 远程位置。
+
+```powershell
+scoop install my/arke
+arke
+scoop update arke
+```
+
+从开始菜单打开「Arke」或运行 `arke`。下载地址末尾的 `#/arke.exe` 用于让 Scoop 固定本地文件名。
+
+**备注**
+
+- 要求 Windows 10 或 Windows 11，提供 x64 与 ARM64 便携单文件；上游另有独立安装包，其「设置 → 应用」安装条目不适用于此清单。
+- 上游构建尚未代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。
+- 建议关闭应用内更新检查，统一通过 `scoop update arke` 升级，以保持文件版本与 `scoop list` 一致。
+- 仅当在应用内开启后台索引服务（Settings → Search → Live updates）时才会申请管理员权限。若曾启用「Open folders in Arke」默认文件夹接管，卸载前请先在设置中关闭或运行 `arke --restore-explorer` 恢复原有文件夹打开方式。
+
+**卸载与残留**
+
+```powershell
+scoop uninstall arke
+```
+
+- **C 盘文件 · 已确认有残留（根据上游文档）**。程序在 `%APPDATA%\Arke` 保存应用配置与文件夹接管备份 `folder-handler-backup.json`，并在 `%LOCALAPPDATA%\Arke` 保存搜索索引、`arke.log` 日志和更新下载缓存；若在应用设置中开启了开机启动或开始菜单快捷方式，会在对应用户目录生成快捷方式。若勾选记住 SFTP / WebDAV 密码，凭据保存在 Windows 凭据管理器。
+- **注册表 · 已确认有残留（仅当在设置中手动启用可选功能时）**。便携清单不执行官方安装程序，默认不写入注册表；若手动启用了「Open folders in Arke」，会在 `HKCU\Software\Classes` 写入 `Folder` 的 `open`/`explore` 动词（及可选的 `Win+E` 处理项）；若手动安装了后台索引服务，Windows 会在 `HKLM\SYSTEM\CurrentControlSet\Services\ArkeIndex` 注册服务项。
+- 卸载前建议先在 Arke 设置中关闭已启用的服务与文件夹接管（或先运行 `arke --restore-explorer`；也可按上游文档说明先运行 `arke --uninstall --keep-settings` 移除服务与集成但保留 exe 由 Scoop 卸载）。确认不再需要后，先备份配置再手动清理上述目录与凭据。
+
 #### cloudy
 
 [Cloudy](https://github.com/nya-owo/cloudy)（原名 Cloud-nya）是使用 Go 和 MyGo 原生界面的第三方网易云音乐客户端。
@@ -223,6 +254,34 @@ scoop uninstall codex-proxy-rs
 - **C 盘文件 · 经核对未发现**。核对上游 [部署与运维文档](https://github.com/zyycn/codex-proxy-rs/blob/v3.55.2/deploy/README.md) 及本地启动行为，程序不在 `%APPDATA%` 或 `%LOCALAPPDATA%` 创建目录，仅读写工作目录下的 `deploy\config.yaml` 与 `.runtime`（含 `data` 下的会话锚点密钥、更新状态、备份暂存区，以及 `logs` 下的应用日志、按需开启的 OAuth 恢复记录与请求转储）。常规卸载默认保留 `<Scoop 根目录>\persist\codex-proxy-rs`（Scoop 装在默认路径 `%USERPROFILE%\scoop` 时位于 C 盘，装在其他盘时位于对应盘符；可用 `scoop uninstall --purge codex-proxy-rs` 清理）。若曾在自定义工作目录运行或修改过 `runtime_data_dir` 与日志路径，对应目录也会保留。
 - **注册表 · 经核对未发现**。清单使用上游便携 `tar.gz` 归档，不执行安装器也不注册系统服务；核查清单与可执行文件仅见读取系统代理设置（`Internet Settings`），未发现应用专用的注册表写入项。
 - 账号、客户端密钥、用量记录与插件状态保存在外部 PostgreSQL，协调状态保存在 Redis；若曾手动修改 `%USERPROFILE%\.codex\config.toml`（或 `CODEX_HOME`）接入本地网关，或将管理端安装为浏览器 PWA，卸载后也不会自动改动。确认无其他安装实例在用且不再需要后，请先备份 `deploy\config.yaml`、`.runtime` 日志与数据库内容，再手动清理对应目录和数据，并按需还原客户端配置。
+
+#### elyoffice
+
+[ElyOffice](https://office.elygpui.com)（[GitHub 仓库](https://github.com/ELY-Open-Source/ElyOffice)）是基于 Rust 与 GPUI 开发的离线优先桌面办公与效率套件，集成 ElyDoc（文档）、ElyTable（表格）、ElyShow（演示）、ElyPDF（PDF）、ElyMail（邮件）、ElyTree（Git 客户端）与 ElyMark（Markdown 笔记）七款应用。
+
+```powershell
+scoop install my/elyoffice
+ely-doc
+scoop update elyoffice
+```
+
+安装后可从开始菜单打开「ElyDoc」「ElyTable」「ElyShow」「ElyPDF」「ElyMail」「ElyTree」「ElyMark」，也可在终端直接运行 `ely-doc`、`ely-table`、`ely-show`、`ely-pdf`、`ely-mail`、`ely-tree` 或 `ely-mark`。
+
+**备注**
+
+- 当前清单使用上游 x64 安装包解包运行，上游未提供 Windows 原生 ARM64 构建；Windows ARM64 设备需依赖系统 x64 模拟支持。
+- 上游安装包未作代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。
+- 建议关闭应用内自动更新（如有），统一通过 `scoop update elyoffice` 升级。清单通过 `#/dl.7z` 直接解包共享目录结构，并在 `post_install` 中仅校验并移除安装包内的 `$PLUGINSDIR` 与只含 `uninstall.exe` 的 NSIS 临时目录。
+
+**卸载与残留**
+
+```powershell
+scoop uninstall elyoffice
+```
+
+- **C 盘文件 · 已确认有残留（本机与上游说明）**。本机核查已存在 `%LOCALAPPDATA%\ElyOffice` 目录；另据上游仓库讨论说明，配置及邮件等本地数据也会保存在 `%APPDATA%\ElyOffice` 下。常规卸载仅移除 Scoop 版本目录与快捷方式，上述目录会在卸载后保留。
+- **注册表 · 经核对未发现（Scoop 解包模式下）**。本清单不执行 NSIS 官方安装程序，不会写入安装器卸载项；本机核查 `HKCU\Software` 也未发现 `Ely*` 专用注册表项。
+- 确认无其他安装实例在用且应用配置、缓存与邮件等本地数据不再需要后，请先备份再手动清理上述目录；若有自定义工作或文档目录，请一并核对。
 
 #### elyterminal
 
