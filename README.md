@@ -401,7 +401,7 @@ scoop install ./bucket/my-app.json
 
 ### GitHub Actions 自动维护
 
-[Excavator](.github/workflows/excavator.yml) 使用 [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions)，每 4 小时在默认分支检查同时配置 `checkver` 和 `autoupdate` 的清单。北京时间约为 00:20、04:20、08:20、12:20、16:20 和 20:20，执行时间可能延迟。也可在仓库的 Actions → Excavator → Run workflow 中手动运行。
+[Excavator](.github/workflows/excavator.yml) 使用 [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions)，每天在默认分支检查一次同时配置 `checkver` 和 `autoupdate` 的清单。北京时间约为 08:20（UTC 00:20），执行时间可能延迟。也可在仓库的 Actions → Excavator → Run workflow 中手动运行。
 
 - 发现新版后，工作流更新下载地址、SHA256 以及适用的解压目录，并使用 GitHub 提供的 `GITHUB_TOKEN` 提交和推送。仓库策略和分支保护规则需允许该操作。
 - 工作流在更新前后执行基础校验。更新后的校验会报告结果，此时官方 Action 已完成推送。用 `GITHUB_TOKEN` 推送的自动提交不会再次触发普通 push 校验。
