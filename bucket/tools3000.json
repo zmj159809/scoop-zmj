@@ -9,33 +9,23 @@
             "hash": "68660f2aec374db6b17a78df95577e5359e61b25b36cffa963e90e8df3bfc286"
         }
     },
-    "pre_install": [
-        "$realExe = Join-Path $dir 'Tools3000.exe'",
-        "[IO.File]::WriteAllText((Join-Path $dir 'launch.vbs'), ('CreateObject(\"WScript.Shell\").Run \"\"\"' + $realExe + '\"\"\", 1, False'), [Text.UTF8Encoding]::new($false))",
-        "[IO.File]::WriteAllText((Join-Path $dir 'tools3000.cmd'), (\"@echo off`r`nstart `\"`\" `\"$realExe`\" %*`r`n\"), [Text.UTF8Encoding]::new($false))"
-    ],
     "bin": [
         [
-            "tools3000.cmd",
+            "Tools3000.exe",
             "tools3000"
         ],
         "tools3000-cli.exe"
     ],
     "shortcuts": [
         [
-            "launch.vbs",
-            "Tools3000",
-            "",
-            "Tools3000.exe"
+            "Tools3000.exe",
+            "Tools3000"
         ]
     ],
     "persist": ".tools3000",
-    "env_set": {
-        "TOOLS3000_DATA_ROOT": "$persist_dir\\.tools3000"
-    },
     "notes": [
         "要求 Windows 10 / 11 / Server（x64），界面依赖系统 Microsoft Edge WebView2 Runtime。",
-        "由于 Tools3000 的原子写盘逻辑会拒绝包含目录联接（Junction）的路径，清单已通过 env_set 将 TOOLS3000_DATA_ROOT 设为 $persist_dir\\.tools3000，使 config.json、日志、统计与 WebView2 运行数据直接写入真实持久化路径而不写入系统用户目录。若在安装前已打开终端，请新开终端或重新登录以使环境变量生效。",
+        "清单通过 persist 持久化 .tools3000 目录（位于 <Scoop 根目录>\\persist\\tools3000），config.json、日志、统计数据、剪贴板、OCR 模型与 WebView2 运行数据均保存在该目录中，不会写入系统用户目录。",
         "建议关闭应用内自动更新，统一通过 scoop update tools3000 升级。",
         "首次运行若出现 SmartScreen 提示，请先核对软件来源。"
     ],
