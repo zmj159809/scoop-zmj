@@ -15,7 +15,7 @@
   - [官方参考](#官方参考)
 
 <details>
-<summary>展开软件文档快速索引（9 个软件包）</summary>
+<summary>展开软件文档快速索引（10 个软件包）</summary>
 
 - [`argus`](docs/argus.md) — Windows 任务管理器（便携版）
 - [`argus-setup`](docs/argus-setup.md) — Windows 任务管理器（官方全用户安装版）
@@ -25,6 +25,7 @@
 - [`elyoffice`](docs/elyoffice.md) — 离线优先本地办公与效率套件
 - [`elyterminal`](docs/elyterminal.md) — Rust + GPUI 跨平台终端模拟器
 - [`niubash`](docs/niubash.md) — Windows 原生 Bash 兼容 Shell
+- [`sshairy`](docs/sshairy.md) — 轻量原生 AI 驱动 SSH 客户端
 - [`tools3000`](docs/tools3000.md) — 轻量原生 Windows 桌面效率工具集
 
 </details>
@@ -137,6 +138,7 @@ scoop update niubash  # 更新已安装的 niubash
 | [`elyoffice`](docs/elyoffice.md) | x64 | 离线优先的本地办公与效率套件（含文档、表格、演示、PDF、邮件、Git 与笔记） | [清单](bucket/elyoffice.json) |
 | [`elyterminal`](docs/elyterminal.md) | x64 / ARM64 | 基于 Rust、GPUI 与 Ely 组件的跨平台终端模拟器 | [清单](bucket/elyterminal.json) |
 | [`niubash`](docs/niubash.md) | x64 / ARM64 | Windows 原生 Bash 兼容 Shell | [清单](bucket/niubash.json) |
+| [`sshairy`](docs/sshairy.md) | x64 | 轻量原生 AI 驱动 SSH 客户端，便携版 | [清单](bucket/sshairy.json) |
 | [`tools3000`](docs/tools3000.md) | x64 | 轻量原生 Windows 桌面效率工具集，便携版 | [清单](bucket/tools3000.json) |
 
 > [!NOTE]
@@ -175,7 +177,7 @@ scoop install ./bucket/my-app.json
 
 ### GitHub Actions 自动维护
 
-[Excavator](.github/workflows/excavator.yml) 使用 [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions)，每天在默认分支检查一次同时配置 `checkver` 和 `autoupdate` 的清单。北京时间约为 08:20（UTC 00:20），执行时间可能延迟。也可在仓库的 Actions → Excavator → Run workflow 中手动运行。
+[Excavator](.github/workflows/excavator.yml) 使用 [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions)，每 4 小时在默认分支检查一次同时配置 `checkver` 和 `autoupdate` 的清单。北京时间约为 00:37、04:37、08:37、12:37、16:37 和 20:37，受 GitHub Actions 调度队列影响，实际执行可能有延迟或跳过部分窗口。也可在仓库的 Actions → Excavator → Run workflow 中手动运行。
 
 - 发现新版后，工作流更新下载地址、SHA256 以及适用的解压目录，并使用 GitHub 提供的 `GITHUB_TOKEN` 提交和推送。仓库策略和分支保护规则需允许该操作。
 - 工作流在更新前后执行基础校验。更新后的校验会报告结果，此时官方 Action 已完成推送。用 `GITHUB_TOKEN` 推送的自动提交不会再次触发普通 push 校验。

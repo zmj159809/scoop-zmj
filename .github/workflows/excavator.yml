@@ -2,8 +2,8 @@ name: Excavator
 
 on:
   schedule:
-    # UTC: daily at 00:20 (Beijing: 08:20).
-    - cron: '20 0 * * *'
+    # UTC: every four hours at minute 37 (Beijing: 00:37, 04:37, ...).
+    - cron: '37 */4 * * *'
   workflow_dispatch:
 
 permissions:
