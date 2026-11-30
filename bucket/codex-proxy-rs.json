@@ -1,17 +1,17 @@
 {
-    "version": "3.59.0",
+    "version": "3.60.2",
     "description": "Self-hosted multi-account AI proxy gateway for Codex, written in Rust",
     "homepage": "https://github.com/zyycn/codex-proxy-rs",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.59.0/codex-proxy-rs_3.59.0_windows_amd64.tar.gz",
-            "hash": "b4c29b71da9cf62a3e36b61a25ce7139e25a1e2395c39e7dc78c567bca5cf605",
+            "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.60.2/codex-proxy-rs_3.60.2_windows_amd64.tar.gz",
+            "hash": "5d518cbe25fa92f648405b5509620c796d223b49f389eb1ecbde3b6ca6bef05b",
             "extract_dir": "codex-proxy-rs"
         },
         "arm64": {
-            "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.59.0/codex-proxy-rs_3.59.0_windows_arm64.tar.gz",
-            "hash": "4cb67f8a0d404c12a88d881dde18497c1658d5700cf897848f87a5585d314e6f",
+            "url": "https://github.com/zyycn/codex-proxy-rs/releases/download/v3.60.2/codex-proxy-rs_3.60.2_windows_arm64.tar.gz",
+            "hash": "b0ea97e49d5c335e53cde4ec3f90641807bb75048b21ea2c7c10ca26c02be9e3",
             "extract_dir": "codex-proxy-rs"
         }
     },
