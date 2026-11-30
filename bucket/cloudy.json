@@ -1,16 +1,16 @@
 {
-    "version": "1.4.1",
+    "version": "1.4.2",
     "description": "Third-party NetEase Cloud Music desktop client with a native Go UI (no webview)",
     "homepage": "https://github.com/nya-owo/cloudy",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nya-owo/cloudy/releases/download/v1.4.1/cloudy-1.4.1-windows-amd64.tar.gz",
-            "hash": "dacc6b86a69c45d87e607f93f6a6eff05557f3f06a56911bf210ec85b1942b69"
+            "url": "https://github.com/nya-owo/cloudy/releases/download/v1.4.2/cloudy-1.4.2-windows-amd64.tar.gz",
+            "hash": "ea121b9273179eff22e41d8a5add8c02c026128989884c2bc9362db5c2176641"
         },
         "arm64": {
-            "url": "https://github.com/nya-owo/cloudy/releases/download/v1.4.1/cloudy-1.4.1-windows-arm64.tar.gz",
-            "hash": "807118af514c5c27dde702ffe52ce0fa592494e67c4dadbd877a76c3816ffb7e"
+            "url": "https://github.com/nya-owo/cloudy/releases/download/v1.4.2/cloudy-1.4.2-windows-arm64.tar.gz",
+            "hash": "6f9aa6dc8ebb7e946aa353cc381b11c86c5e2622fba1dcf045cc6c1bab00c25e"
         }
     },
     "bin": "Cloudy.exe",
