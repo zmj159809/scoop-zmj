@@ -1,0 +1,57 @@
+{
+    "version": "2.4.5.245",
+    "description": "Cross-platform cloud drive parser, manager, and file transfer tool (文析助手 / AsterLink)",
+    "homepage": "https://github.com/z7786/wenxi",
+    "license": "AGPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/z7786/wenxi/releases/download/v2.4.5%2B245/asterlink-2.4.5%2B245-windows-x64.zip",
+            "hash": "c1426428ada3c2f734631135ef10e24b4f32fb221239f12bd5b40cc14fca7c7c"
+        },
+        "arm64": {
+            "url": "https://github.com/z7786/wenxi/releases/download/v2.4.5%2B245/asterlink-2.4.5%2B245-windows-arm64.zip",
+            "hash": "76c899fd04346c0025574b10df799158378f1665ab522e7c96aa5f879b8ebf4c"
+        }
+    },
+    "bin": [
+        "asterlink.exe",
+        [
+            "asterlink.exe",
+            "wenxi"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "asterlink.exe",
+            "文析助手"
+        ]
+    ],
+    "notes": [
+        "要求 Windows 10 或 Windows 11（支持 x64 与 ARM64）；当前清单使用上游便携 ZIP，不运行 setup.exe 安装器。",
+        "网页登录网盘依赖系统已安装的 Microsoft Edge WebView2 Runtime；如缺少该组件，安装后重启或使用手动登录。",
+        "上游 Windows 构建尚未代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。",
+        "如应用内提示新版本，建议不要通过应用内更新覆盖安装，统一使用 scoop update wenxi 升级，以保持文件版本与 scoop list 一致。"
+    ],
+    "post_uninstall": [
+        "if (-not ((Get-PSCallStack).ScriptName -match '[\\\\/]scoop-uninstall\\.ps1$')) { return }",
+        "Write-Warning '文析助手（AsterLink）的账号凭据、配置、加密传输数据库、缓存与下载目录不会随 Scoop 常规卸载自动清除。确认无其他安装实例在用且不再需要后，请先备份再手动清理。'",
+        "Write-Host '  检查 %APPDATA%\\com.asterlink\\文析助手\\AsterLink（配置、账号凭据、收藏与历史、gopeed 加密数据库、webview 登录环境、downloads 缓存与日志）'",
+        "Write-Host '  检查 %LOCALAPPDATA%\\WenxiAssistant\\WebView2（WebView2 登录环境异常时生成的恢复目录）'",
+        "Write-Host '  检查默认下载目录 %USERPROFILE%\\Downloads\\AsterLink（如未修改保存路径）。'"
+    ],
+    "checkver": {
+        "github": "https://github.com/z7786/wenxi",
+        "regex": "v(?<ver>[\\d.]+)(?:\\+|%2B)(?<build>\\d+)",
+        "replace": "${ver}.${build}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/z7786/wenxi/releases/download/v$matchVer%2B$matchBuild/asterlink-$matchVer%2B$matchBuild-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/z7786/wenxi/releases/download/v$matchVer%2B$matchBuild/asterlink-$matchVer%2B$matchBuild-windows-arm64.zip"
+            }
+        }
+    }
+}

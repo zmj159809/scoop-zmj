@@ -1,0 +1,52 @@
+{
+    "version": "0.3.24",
+    "description": "Native GUI client for Jujutsu (jj) with DAG graph, side-by-side diffs, interdiff, and conflict resolution",
+    "homepage": "https://jayjay.hewig.dev",
+    "license": "BSL-1.1",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.24/JayJay-0.3.24-windows-x64.zip",
+            "hash": "75d20ee3d922813e508e11a417b3b2369bda601001617147aac19c58cd2f1a7a"
+        },
+        "arm64": {
+            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.24/JayJay-0.3.24-windows-arm64.zip",
+            "hash": "489b376e7c7ac2678dda4a1d0d6b5bfd0e6e827aea517cfb4512489b646e981e"
+        }
+    },
+    "bin": [
+        "jayjay.exe",
+        "jayjay-gpui.exe"
+    ],
+    "shortcuts": [
+        [
+            "jayjay-gpui.exe",
+            "JayJay"
+        ]
+    ],
+    "notes": [
+        "要求 Windows 10（1903 及以上）或 Windows 11（支持 x64 与 ARM64），且需可用的 Direct3D 11 图形驱动。",
+        "当前便携版不包含 jj，请单独安装 Jujutsu（如 scoop install jj）并确保 jj.exe 在 PATH 中；Git 及可选的 gh / glab / AI 工具亦需自行安装。",
+        "上游 Windows 便携版目前为 beta 构建且尚未代码签名，首次运行可能出现 SmartScreen 提示，请先核对软件来源。",
+        "Windows 便携版不带内置自动更新，请统一通过 scoop update jayjay 升级。"
+    ],
+    "post_uninstall": [
+        "if (-not ((Get-PSCallStack).ScriptName -match '[\\\\/]scoop-uninstall\\.ps1$')) { return }",
+        "Write-Warning 'JayJay 的配置、日志与缓存不会随 Scoop 常规卸载自动清除。确认无其他安装实例在用且不再需要后，请先备份再手动清理。'",
+        "Write-Host '  检查 %APPDATA%\\hewig\\jayjay（config\\config.toml 配置与最近仓库记录、data\\logs\\jayjay.log 日志等）'",
+        "Write-Host '  检查 %LOCALAPPDATA%\\hewig\\jayjay\\cache（应用缓存）'",
+        "Write-Host '  如曾按 jayjay config 提示手动写入 Jujutsu 用户配置，也请按需自行还原。'"
+    ],
+    "checkver": {
+        "github": "https://github.com/hewigovens/jayjay"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hewigovens/jayjay/releases/download/v$version/JayJay-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/hewigovens/jayjay/releases/download/v$version/JayJay-$version-windows-arm64.zip"
+            }
+        }
+    }
+}

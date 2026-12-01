@@ -15,7 +15,7 @@
   - [官方参考](#官方参考)
 
 <details>
-<summary>展开软件文档快速索引（10 个软件包）</summary>
+<summary>展开软件文档快速索引（12 个软件包）</summary>
 
 - [`argus`](docs/argus.md) — Windows 任务管理器（便携版）
 - [`argus-setup`](docs/argus-setup.md) — Windows 任务管理器（官方全用户安装版）
@@ -24,9 +24,11 @@
 - [`codex-proxy-rs`](docs/codex-proxy-rs.md) — 自托管多账号 AI 透明代理网关
 - [`elyoffice`](docs/elyoffice.md) — 离线优先本地办公与效率套件
 - [`elyterminal`](docs/elyterminal.md) — Rust + GPUI 跨平台终端模拟器
+- [`jayjay`](docs/jayjay.md) — Jujutsu (jj) 原生图形界面客户端
 - [`niubash`](docs/niubash.md) — Windows 原生 Bash 兼容 Shell
 - [`sshairy`](docs/sshairy.md) — 轻量原生 AI 驱动 SSH 客户端
 - [`tools3000`](docs/tools3000.md) — 轻量原生 Windows 桌面效率工具集
+- [`wenxi`](docs/wenxi.md) — 文析助手（AsterLink）聚合网盘解析与传输客户端
 
 </details>
 
@@ -137,9 +139,11 @@ scoop update niubash  # 更新已安装的 niubash
 | [`codex-proxy-rs`](docs/codex-proxy-rs.md) | x64 / ARM64 | 面向 Codex 的自托管多账号 AI 透明代理网关 | [清单](bucket/codex-proxy-rs.json) |
 | [`elyoffice`](docs/elyoffice.md) | x64 | 离线优先的本地办公与效率套件（含文档、表格、演示、PDF、邮件、Git 与笔记） | [清单](bucket/elyoffice.json) |
 | [`elyterminal`](docs/elyterminal.md) | x64 / ARM64 | 基于 Rust、GPUI 与 Ely 组件的跨平台终端模拟器 | [清单](bucket/elyterminal.json) |
+| [`jayjay`](docs/jayjay.md) | x64 / ARM64 | Jujutsu (jj) 原生图形界面客户端（GPUI 便携版） | [清单](bucket/jayjay.json) |
 | [`niubash`](docs/niubash.md) | x64 / ARM64 | Windows 原生 Bash 兼容 Shell | [清单](bucket/niubash.json) |
 | [`sshairy`](docs/sshairy.md) | x64 | 轻量原生 AI 驱动 SSH 客户端，便携版 | [清单](bucket/sshairy.json) |
 | [`tools3000`](docs/tools3000.md) | x64 | 轻量原生 Windows 桌面效率工具集，便携版 | [清单](bucket/tools3000.json) |
+| [`wenxi`](docs/wenxi.md) | x64 / ARM64 | 文析助手（AsterLink）跨平台聚合网盘解析、管理与传输客户端 | [清单](bucket/wenxi.json) |
 
 > [!NOTE]
 > 各软件文档中的残留说明来自现有清单及其卸载脚本。`%APPDATA%`、`%LOCALAPPDATA%` 和 `%USERPROFILE%` 通常在 C 盘，实际位置以当前账户和软件配置为准。`scoop uninstall --purge <包名>` 用于清理 Scoop 管理的持久化数据，应用自行保存的数据请按各软件文档中的条目检查。当前清单带有卸载提醒，使用旧清单安装的版本可能要在升级或重装后才会显示提醒。
