@@ -1,12 +1,12 @@
 {
-    "version": "0.3.5",
+    "version": "0.3.8",
     "description": "Lightweight SSH. Powered by AI.",
     "homepage": "https://sshairy.marchen.top",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Marchen-orz/sshairy/releases/download/v0.3.5/sshairy-0.3.5-windows-x64-portable.exe#/sshairy.exe",
-            "hash": "9259e735c67f86093184c4bd93a61f501b62637aacf5261b289a53490dc9dcde"
+            "url": "https://github.com/Marchen-orz/sshairy/releases/download/v0.3.8/sshairy-0.3.8-windows-x64-portable.exe#/sshairy.exe",
+            "hash": "6432b94fa664e0c03fe93ce0f8b3f72890577986b7a8e3685c7bd48651918974"
         }
     },
     "bin": "sshairy.exe",
