@@ -1,16 +1,16 @@
 {
-    "version": "0.3.24",
+    "version": "0.3.25",
     "description": "Native GUI client for Jujutsu (jj) with DAG graph, side-by-side diffs, interdiff, and conflict resolution",
     "homepage": "https://jayjay.hewig.dev",
     "license": "BSL-1.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.24/JayJay-0.3.24-windows-x64.zip",
-            "hash": "75d20ee3d922813e508e11a417b3b2369bda601001617147aac19c58cd2f1a7a"
+            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.25/JayJay-0.3.25-windows-x64.zip",
+            "hash": "60a5dd1b12d96d8809b7e857f0825a0a3ee81aa24e39f354f80e2175c32cb5ba"
         },
         "arm64": {
-            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.24/JayJay-0.3.24-windows-arm64.zip",
-            "hash": "489b376e7c7ac2678dda4a1d0d6b5bfd0e6e827aea517cfb4512489b646e981e"
+            "url": "https://github.com/hewigovens/jayjay/releases/download/v0.3.25/JayJay-0.3.25-windows-arm64.zip",
+            "hash": "e8df0375c05b373e15e7d35c60dcff5def908e256937c34dbb729b25ab35ce2a"
         }
     },
     "bin": [
