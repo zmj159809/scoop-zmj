@@ -1,16 +1,16 @@
 {
-    "version": "2.4.5.245",
+    "version": "2.6.0.260",
     "description": "Cross-platform cloud drive parser, manager, and file transfer tool (文析助手 / AsterLink)",
     "homepage": "https://github.com/z7786/wenxi",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/z7786/wenxi/releases/download/v2.4.5%2B245/asterlink-2.4.5%2B245-windows-x64.zip",
-            "hash": "c1426428ada3c2f734631135ef10e24b4f32fb221239f12bd5b40cc14fca7c7c"
+            "url": "https://github.com/z7786/wenxi/releases/download/v2.6.0%2B260/asterlink-2.6.0%2B260-windows-x64.zip",
+            "hash": "58aff41d1e7df396ad6d80d5135cbb233c9d769bb833eb4cbc4c71c4209f648c"
         },
         "arm64": {
-            "url": "https://github.com/z7786/wenxi/releases/download/v2.4.5%2B245/asterlink-2.4.5%2B245-windows-arm64.zip",
-            "hash": "76c899fd04346c0025574b10df799158378f1665ab522e7c96aa5f879b8ebf4c"
+            "url": "https://github.com/z7786/wenxi/releases/download/v2.6.0%2B260/asterlink-2.6.0%2B260-windows-arm64.zip",
+            "hash": "b8cfbb3fe9d7e2cb34e476384229bcc4d899b44d65046b2adbc4e5f10855fe7a"
         }
     },
     "bin": [
