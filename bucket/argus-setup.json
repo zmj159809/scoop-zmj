@@ -1,12 +1,12 @@
 {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "Native Windows task manager (official all-users installer)",
     "homepage": "https://github.com/Ray-lea/Argus",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.7.0/Argus_0.7.0_x64-setup.exe#/argus-setup.exe",
-            "hash": "d09173ca0d5c7092852f1691cfa74603a9ddfe8fba53e28b9c62da3462585c1d"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64-setup.exe#/argus-setup.exe",
+            "hash": "3ef13de9a3832f3ce8faa6bbb064911196f18e4cdcc783640730914ed4cb6689"
         }
     },
     "installer": {
