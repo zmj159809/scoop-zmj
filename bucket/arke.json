@@ -1,16 +1,16 @@
 {
-    "version": "0.11.2",
+    "version": "0.12.2",
     "description": "Fast, local-first Windows file explorer built with Rust and GPUI",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.2/arke-0.11.2.exe#/arke.exe",
-            "hash": "6dcf0cdea8b5e737d18a535c1ed1ce9a4e568926e33b2078e3db3dcaba6ff7ed"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.2/arke-0.12.2.exe#/arke.exe",
+            "hash": "215f6428424c1e4ea2583e6ba5e7294eb00f547c0c2d1a4638fc0ccc18e30f27"
         },
         "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.2/arke-0.11.2-arm64.exe#/arke.exe",
-            "hash": "f7e2719e303da6b1f2267c5684d7225039b5d0001273527922623556923941b4"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.2/arke-0.12.2-arm64.exe#/arke.exe",
+            "hash": "60333d8ab35acbfed1885613bde1e63b0599d382d6e937469c2c13e317419482"
         }
     },
     "bin": "arke.exe",
