@@ -1,12 +1,12 @@
 {
-    "version": "1.7.13",
+    "version": "1.7.14",
     "description": "Native C++20/Rust all-in-one Windows productivity suite: instant search, QuickLook, screenshot & OCR, screen recorder, clipboard, and mouse gestures",
     "homepage": "https://github.com/yuan278501381/Tools3000",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yuan278501381/Tools3000/releases/download/v1.7.13/Tools3000-v1.7.13-win-x64-portable.zip",
-            "hash": "bccc855c37a3c732c93ac122ab1cb5ace94630b040acb129652f66384700901d"
+            "url": "https://github.com/yuan278501381/Tools3000/releases/download/v1.7.14/Tools3000-v1.7.14-win-x64-portable.zip",
+            "hash": "86a796656c3b80b1b5629210f66596516c3c31c0f68d0fd3de642ee1cddd36aa"
         }
     },
     "bin": [
