@@ -1,18 +1,18 @@
 {
-    "version": "1.5.9",
+    "version": "1.5.10",
     "description": "Native Bash-compatible shell for Windows (Git Bash alternative), with bundled Unix commands and git",
     "homepage": "https://github.com/unixwin/niubash",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v1.5.9/niubash-v1.5.9-win-x64.tar.gz",
-            "hash": "afaf5f8454d29b8101eac35fdd4ed0e14e9461e50690eef5bd57cf48d117e696",
-            "extract_dir": "niubash-v1.5.9-win-x64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.5.10/niubash-v1.5.10-win-x64.tar.gz",
+            "hash": "90b141b1215ba9ed831f2728dd9ceb7c72fb815c8ef932afc8e8573dc08e2c74",
+            "extract_dir": "niubash-v1.5.10-win-x64"
         },
         "arm64": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v1.5.9/niubash-v1.5.9-win-arm64.tar.gz",
-            "hash": "194da919bb82ca19ff453e524a04df15a77ea965e8423928901bb5a738e34c25",
-            "extract_dir": "niubash-v1.5.9-win-arm64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.5.10/niubash-v1.5.10-win-arm64.tar.gz",
+            "hash": "6e10c9f456c6dc1dd4a1edc832147262d9e3cce9858e948f5b76280beaefe766",
+            "extract_dir": "niubash-v1.5.10-win-arm64"
         }
     },
     "bin": "niu.exe",
